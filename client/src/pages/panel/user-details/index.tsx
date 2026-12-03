@@ -17,6 +17,7 @@ import { useParams } from "react-router-dom";
 import {
   NameForm,
   PersonalInfoForm,
+  AssignedProjectsForm,
   RolesForm,
   UsernameForm,
 } from "./user-form";
@@ -34,6 +35,7 @@ const INITIAL_USER_STATE: Partial<userType> = {
   email: "",
   phone: "",
   roles: [],
+  assignedProjects: [],
   dob: undefined,
   settings: { isRegistered: true, isPassChange: false },
 };
@@ -154,6 +156,13 @@ function UserDetails() {
           />
           <UsernameForm userData={userData} />
           <RolesForm
+            userData={userData}
+            isEditable={isEditable}
+            onInputChange={(field, value) =>
+              setUserData((prev) => ({ ...prev, [field]: value }))
+            }
+          />
+          <AssignedProjectsForm
             userData={userData}
             isEditable={isEditable}
             onInputChange={(field, value) =>

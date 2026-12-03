@@ -11,6 +11,7 @@ export interface userType {
   isLocked: boolean;
   isDeleted: boolean;
   permissions?: object;
+  assignedProjects?: string[];
   settings?: {
     isRegistered?: boolean;
     isPassChange: boolean;

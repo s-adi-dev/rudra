@@ -14,6 +14,7 @@ export interface UserAccount extends Document {
   isLocked: boolean;
   isDeleted: boolean;
   permissions?: object;
+  assignedProjects?: string[];
   settings?: {
     isRegistered?: boolean;
     isPassChange: boolean;
@@ -33,6 +34,7 @@ const userSchema = new Schema<UserAccount>({
   isLocked: { type: Boolean, default: false },
   isDeleted: { type: Boolean, default: false },
   permissions: { type: Object, default: {} },
+  assignedProjects: { type: [String], default: [] },
   settings: {
     isPassChange: { type: Boolean, default: false },
     isRegistered: { type: Boolean, default: false },

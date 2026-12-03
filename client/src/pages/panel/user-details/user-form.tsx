@@ -4,6 +4,7 @@ import { FormFieldWrapper } from "@/components/custom ui/form-field-wrapper";
 import { MultiSelect } from "@/components/custom ui/multi-select";
 import { Input } from "@/components/ui/input";
 import { useFilteredRoles } from "@/hooks/use-role";
+import { useInventory } from "@/store/inventory";
 import { userType } from "@/store/users";
 
 interface UserFormProps {
@@ -106,6 +107,39 @@ export const RolesForm = ({
         placeholder="Select participants"
         variant="inverted"
         maxCount={3}
+      />
+    </FormFieldWrapper>
+  );
+};
+
+export const AssignedProjectsForm = ({
+  userData,
+  isEditable,
+  onInputChange,
+}: UserFormProps) => {
+  const { useProjectsStructure } = useInventory();
+  const { data: projectsData, isLoading } = useProjectsStructure();
+  const projectOptions =
+    projectsData?.data?.map((project) => ({
+      label: project.name,
+      value: project.name,
+    })) ?? [];
+
+  return (
+    <FormFieldWrapper LabelText="Client access projects" className="gap-3">
+      <p className="text-sm text-muted-foreground">
+        Select projects to limit users with “view all clients” permission.
+        Leave empty to keep their current role-based visibility.
+      </p>
+      <MultiSelect
+        options={projectOptions}
+        defaultValue={userData.assignedProjects ?? []}
+        disabled={!isEditable || isLoading}
+        onValueChange={(projects) => onInputChange("assignedProjects", projects)}
+        placeholder={
+          isLoading ? "Loading projects..." : "Select projects from inventory"
+        }
+        variant="inverted"
       />
     </FormFieldWrapper>
   );

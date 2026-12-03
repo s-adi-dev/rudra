@@ -1,7 +1,21 @@
 import express from "express";
 import UserController from "../controllers/user";
 import verifyToken from "../utils/jwt";
+import requirePermission from "../utils/requirePermission";
 const router = express.Router();
+
+const requireAssignedProjectPermission = (
+  req: express.Request,
+  res: express.Response,
+  next: express.NextFunction,
+) => {
+  if (!Object.prototype.hasOwnProperty.call(req.body ?? {}, "assignedProjects")) {
+    next();
+    return;
+  }
+
+  void requirePermission("Users", "update-user")(req, res, next);
+};
 
 // Create a new user
 router.post("/", verifyToken, UserController.createUser);
@@ -19,7 +33,12 @@ router.get("/summary", verifyToken, UserController.getUsersSummary);
 router.get("/:id", verifyToken, UserController.getUserById);
 
 // Update user
-router.patch("/:id", verifyToken, UserController.updateUser);
+router.patch(
+  "/:id",
+  verifyToken,
+  requireAssignedProjectPermission,
+  UserController.updateUser,
+);
 
 // Change password
 router.patch("/:id/password", verifyToken, UserController.changePassword);

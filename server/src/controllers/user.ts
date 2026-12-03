@@ -1,6 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import User, { UserAccount } from "../models/user";
 import Role from "../models/role";
+import { Project } from "../models/inventory";
 import createError from "../utils/createError";
 import auditService from "../utils/audit-service";
 import crypto from "crypto";
@@ -210,6 +211,7 @@ class UserController {
         dob,
         isLocked,
         permissions,
+        assignedProjects,
         settings,
       } = req.body;
 
@@ -256,6 +258,30 @@ class UserController {
       if (dob) updateData.dob = dob;
       if (typeof isLocked === "boolean") updateData.isLocked = isLocked;
       if (permissions) updateData.permissions = permissions;
+      if (assignedProjects !== undefined) {
+        if (
+          !Array.isArray(assignedProjects) ||
+          !assignedProjects.every(
+            (project: unknown) => typeof project === "string",
+          )
+        ) {
+          return next(createError(400, "Invalid assigned projects"));
+        }
+
+        const projects = [...new Set(assignedProjects as string[])];
+        const existingProjects = await Project.find({
+          name: { $in: projects },
+        })
+          .select("name")
+          .lean();
+        const existingProjectNames = new Set(
+          existingProjects.map((project) => project.name),
+        );
+        if (projects.some((project) => !existingProjectNames.has(project))) {
+          return next(createError(400, "One or more projects do not exist"));
+        }
+        updateData.assignedProjects = projects;
+      }
       if (settings) updateData.settings = settings;
 
       const updatedUser = await User.findOneAndUpdate(

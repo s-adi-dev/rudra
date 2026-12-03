@@ -2,9 +2,35 @@ import { NextFunction, Request, Response } from "express";
 import mongoose from "mongoose";
 import { Client } from "../models/client";
 import { CPEmployee } from "../models/client-partner";
+import Role from "../models/role";
 import { Visit } from "../models/visit";
+import User from "../models/user";
 import auditService from "../utils/audit-service";
 import createError from "../utils/createError";
+
+const getAssignedClientProjects = async (
+  userId: string,
+): Promise<string[] | undefined | null> => {
+  const user = await User.findById(userId)
+    .select("roles assignedProjects")
+    .lean();
+  if (!user) return null;
+
+  const roles = await Role.find({ name: { $in: user.roles } })
+    .select("permissions")
+    .lean();
+  const canViewAllClients = roles.some((role) =>
+    role.permissions.some(
+      (permission) =>
+        permission.page === "Clients" &&
+        permission.actions.includes("view-all-clients"),
+    ),
+  );
+
+  return canViewAllClients && user.assignedProjects?.length
+    ? user.assignedProjects
+    : undefined;
+};
 
 class ClientController {
   async createClient(req: Request, res: Response, next: NextFunction) {
@@ -110,9 +136,16 @@ class ClientController {
 
       const pageNumber = Number(page);
       const limitNumber = Number(limit);
+      const assignedProjects = await getAssignedClientProjects(req.user._id);
+      if (assignedProjects === null) {
+        return next(createError(401, "User not found"));
+      }
 
       // Build pipeline for aggregation
       const pipeline: any[] = [];
+      if (assignedProjects) {
+        pipeline.push({ $match: { project: { $in: assignedProjects } } });
+      }
 
       // Search filter
       if (search) {
@@ -268,7 +301,15 @@ class ClientController {
 
   async getClient(req: Request, res: Response, next: NextFunction) {
     try {
-      const client = await Client.findById(req.params.id).populate({
+      const assignedProjects = await getAssignedClientProjects(req.user._id);
+      if (assignedProjects === null) {
+        return next(createError(401, "User not found"));
+      }
+
+      const client = await Client.findOne({
+        _id: req.params.id,
+        ...(assignedProjects && { project: { $in: assignedProjects } }),
+      }).populate({
         path: "visits",
         options: { sort: { date: 1 } },
         populate: { path: "remarks" },
