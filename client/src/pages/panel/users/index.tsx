@@ -21,6 +21,7 @@ export const UserList = () => {
     searchQuery,
     setSearchQuery,
     setCurrentPage,
+    setItemsPerPage,
     selectedRole,
     setSelectedRole,
     includeDeleted,
@@ -96,6 +97,11 @@ export const UserList = () => {
     currentPage: data?.currentPage || 0,
     totalPages: data?.totalPages || 0,
     onPageChange: (nthPageNumber: number) => setCurrentPage(nthPageNumber),
+    itemsPerPage,
+    onItemsPerPageChange: (limit: number) => {
+      setItemsPerPage(limit);
+      setCurrentPage(1);
+    },
   };
 
   const filter = {

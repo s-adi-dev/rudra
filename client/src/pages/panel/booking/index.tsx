@@ -43,6 +43,11 @@ const BookingList = () => {
     navigate(`/panel/booking/${newPage}`);
   };
 
+  const handleLimitChange = (limit: number) => {
+    setFilters({ limit, page: 1 });
+    navigate("/panel/booking/1");
+  };
+
   const handleSearch = (value: string) => {
     handlePageChange(1);
     debouncedSetSearch(value);
@@ -131,6 +136,8 @@ const BookingList = () => {
           status={status}
           handleSetStatus={handleSetStatus}
           handlePageChange={handlePageChange}
+          limit={filters.limit ?? 5}
+          handleLimitChange={handleLimitChange}
         />
         <BookingTable data={data} />
         <BookingFooter data={data} />

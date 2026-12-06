@@ -1,4 +1,5 @@
 import { Tooltip } from "@/components/custom ui/tooltip-provider";
+import { RowsPerPageSelect } from "@/components/custom ui/rows-per-page-select";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -21,6 +22,8 @@ interface PaginationProps {
   currentPage: number;
   totalPages: number;
   onPageChange: (page: number) => void;
+  itemsPerPage: number;
+  onItemsPerPageChange: (limit: number) => void;
 }
 
 interface FilterProps {
@@ -117,6 +120,10 @@ export const UserHeader = ({ filter, pagination }: UserHeaderProp) => {
       {/* Pagination controls */}
       {pagination && (
         <div className="flex gap-2 items-center">
+          <RowsPerPageSelect
+            value={pagination.itemsPerPage}
+            onChange={pagination.onItemsPerPageChange}
+          />
           <Button
             variant="outline"
             size="sm"

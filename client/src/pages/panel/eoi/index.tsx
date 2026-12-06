@@ -62,6 +62,11 @@ const EoiList = () => {
     navigate(`/panel/eoi/${newPage}`);
   };
 
+  const handleLimitChange = (limit: number) => {
+    setFilters({ limit, page: 1 });
+    navigate("/panel/eoi/1");
+  };
+
   const handleOpenDetails = (id: string) => {
     navigate(`form/${id}`);
     setSelectedEoiId(id);
@@ -126,6 +131,8 @@ const EoiList = () => {
           handleClearFilter={handleClearFilter}
           data={data}
           handlePageChange={handlePageChange}
+          limit={filters.limit}
+          handleLimitChange={handleLimitChange}
         />
 
         <EoiTable data={data} openDetails={handleOpenDetails} />

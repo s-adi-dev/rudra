@@ -75,6 +75,11 @@ const ClientsList = () => {
     navigate(`/panel/clients/${newPage}`);
   };
 
+  const handleLimitChange = (limit: number) => {
+    setFilters({ limit, page: 1 });
+    navigate("/panel/clients/1");
+  };
+
   const handleOpenDetails = (id: string) => {
     navigate(`details/${id}`);
     setSelectedClientId(id);
@@ -151,6 +156,8 @@ const ClientsList = () => {
           handleClearFilter={handleClearFilter}
           data={data}
           handlePageChange={handlePageChange}
+          limit={filters.limit}
+          handleLimitChange={handleLimitChange}
           status={status}
           handleSetStatus={handleSetStatus}
         />

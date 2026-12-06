@@ -1,4 +1,5 @@
 import { Tooltip } from "@/components/custom ui/tooltip-provider";
+import { RowsPerPageSelect } from "@/components/custom ui/rows-per-page-select";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -31,6 +32,8 @@ import { useState } from "react";
 interface BookingLedgerHeaderProps {
   data: GetBookingLedgerByClientResponse | undefined;
   handlePageChange: (pageno: number) => void;
+  limit: number;
+  handleLimitChange: (limit: number) => void;
   handleGenerateLetter: (
     isSigned?: boolean,
     includeLetterHead?: boolean,
@@ -47,6 +50,8 @@ interface BookingLedgerHeaderProps {
 export const BookingLedgerHeader = ({
   data,
   handlePageChange,
+  limit,
+  handleLimitChange,
   handleGenerateLetter,
   isFiltered,
   clearFilter,
@@ -89,6 +94,7 @@ export const BookingLedgerHeader = ({
       {/* Pagination controls */}
       {data && (
         <div className="flex gap-2 items-center">
+          <RowsPerPageSelect value={limit} onChange={handleLimitChange} />
           <Button
             variant="outline"
             size="sm"

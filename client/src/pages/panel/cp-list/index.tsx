@@ -45,6 +45,11 @@ const ClientPartnerList = () => {
     navigate(`/panel/client-partners/${newPage}`);
   };
 
+  const handleLimitChange = (limit: number) => {
+    setFilters({ limit, page: 1 });
+    navigate("/panel/client-partners/1");
+  };
+
   const handleCreatedBySelect = (user: string) => {
     setCreatedBy(user);
     setFilters({ createdBy: user });
@@ -130,6 +135,8 @@ const ClientPartnerList = () => {
           handleClearFilter={handleClearFilter}
           data={data}
           handlePageChange={handlePageChange}
+          limit={filters.limit}
+          handleLimitChange={handleLimitChange}
         />
 
         {/* Client Partner Table */}

@@ -36,7 +36,7 @@ export const useEoiStore = create<EoiStore>((set) => ({
   // Initial filter state
   filters: {
     page: 1,
-    limit: 10,
+    limit: 5,
     search: "",
     sortBy: "eoiNo",
     sortOrder: "asc",
@@ -52,7 +52,7 @@ export const useEoiStore = create<EoiStore>((set) => ({
     set({
       filters: {
         page: 1,
-        limit: 10,
+        limit: 5,
         search: "",
         sortBy: "eoiNo",
         sortOrder: "asc",

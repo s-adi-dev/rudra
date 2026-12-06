@@ -8,7 +8,7 @@ export const useClientPartners = () => {
 
   // Get client partners with filters
   const useClientPartnersList = (
-    filters: ClientPartnerFilters = { page: 1, limit: 10, search: "" },
+    filters: ClientPartnerFilters = { page: 1, limit: 5, search: "" },
   ) =>
     useQuery({
       queryKey: ["clientPartners", filters],

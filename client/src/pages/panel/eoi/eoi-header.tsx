@@ -1,4 +1,5 @@
 import { Tooltip } from "@/components/custom ui/tooltip-provider";
+import { RowsPerPageSelect } from "@/components/custom ui/rows-per-page-select";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { GetEoisResponse } from "@/store/eoi";
@@ -15,6 +16,8 @@ interface EoiHeaderProps {
   handleEoiNoSearch: (value: string) => void;
   handleClearFilter: () => void;
   handlePageChange: (page: number) => void;
+  limit: number;
+  handleLimitChange: (limit: number) => void;
 }
 
 export const EoiHeader = ({
@@ -27,6 +30,8 @@ export const EoiHeader = ({
   handleEoiNoSearch,
   handleClearFilter,
   handlePageChange,
+  limit,
+  handleLimitChange,
 }: EoiHeaderProps) => {
   return (
     <div className="w-full flex flex-wrap gap-3 items-center justify-around md:justify-between mb-3">
@@ -76,6 +81,7 @@ export const EoiHeader = ({
       {/* Pagination controls */}
       {data && (
         <div className="flex gap-2 items-center">
+          <RowsPerPageSelect value={limit} onChange={handleLimitChange} />
           <Button
             variant="outline"
             size="sm"

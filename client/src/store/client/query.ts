@@ -7,7 +7,7 @@ export const useClients = () => {
   const queryClient = useQueryClient();
 
   // Get clients with filters
-  const useClientsList = (filters = { page: 1, limit: 10, search: "" }) =>
+  const useClientsList = (filters = { page: 1, limit: 5, search: "" }) =>
     useQuery({
       queryKey: ["clients", filters],
       queryFn: () => clientApi.getClients(filters),

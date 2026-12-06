@@ -7,7 +7,7 @@ export const useEois = () => {
   const queryClient = useQueryClient();
 
   // Get EOIs with filters
-  const useEoisList = (filters = { page: 1, limit: 10, search: "" }) =>
+  const useEoisList = (filters = { page: 1, limit: 5, search: "" }) =>
     useQuery({
       queryKey: ["eois", filters],
       queryFn: () => eoiApi.getEois(filters),

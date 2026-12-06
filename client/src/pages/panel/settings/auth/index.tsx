@@ -48,6 +48,10 @@ export default function AuthPage() {
     setFilters((prev) => ({ ...prev, page: n }));
   }
 
+  function onLimitChange(limit: number) {
+    setFilters((prev) => ({ ...prev, limit, page: 1 }));
+  }
+
   const debouncedSearch = useDebounce((term: string) => {
     handleSetFilters({ search: term });
   }, 1000);
@@ -114,6 +118,7 @@ export default function AuthPage() {
           limit={data?.limitNumber || filters.limit}
           totalLogs={data?.totalLogs || 0}
           onPageChange={onPageChange}
+          onLimitChange={onLimitChange}
         />
       </CardContent>
     </Card>

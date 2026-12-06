@@ -24,12 +24,11 @@ interface QueryParams {
 }
 
 export default function AuditLogPage() {
-  const limit = 5;
   const { setBreadcrumbs } = useBreadcrumb();
   const { combinedRole, logout: handleLogout } = useAuth(false);
   const [queryParams, setQueryParams] = useState<QueryParams>({
     page: 1,
-    limit: limit,
+    limit: 5,
     search: "",
     source: "",
     action: "",
@@ -92,6 +91,14 @@ export default function AuditLogPage() {
     }
   };
 
+  const onLimitChange = (limit: number) => {
+    setQueryParams((prev) => ({
+      ...prev,
+      limit,
+      page: 1,
+    }));
+  };
+
   const actionOptions = [
     "create",
     "update",
@@ -152,9 +159,10 @@ export default function AuditLogPage() {
         <AuditFooter
           currPage={+queryParams.page || 0}
           totalPages={data?.totalPages || 0}
-          limit={limit}
+          limit={queryParams.limit}
           totalLogs={data?.totalLogs || 0}
           onPageChange={onPageChange}
+          onLimitChange={onLimitChange}
         />
       </CardContent>
     </Card>

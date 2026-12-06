@@ -91,6 +91,11 @@ export default function ProjectsTable() {
     navigate(`/panel/inventory/${newPage}`);
   };
 
+  const handleLimitChange = (limit: number) => {
+    setFilters({ limit, page: 1 });
+    navigate("/panel/inventory/1");
+  };
+
   const handleSearch = (value: string) => {
     setSearchInput(value);
     debouncedSetSearch(value);
@@ -154,6 +159,8 @@ export default function ProjectsTable() {
           handleClearFilter={handleClearFilter}
           data={projectsData}
           handlePageChange={handlePageChange}
+          limit={filters.limit}
+          handleLimitChange={handleLimitChange}
         />
 
         {/* Table */}

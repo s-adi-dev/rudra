@@ -10,7 +10,7 @@ export const useInventory = () => {
   // ---------------
 
   // Get projects list with filters
-  const useProjectsList = (filters = { page: 1, limit: 10, search: "" }) =>
+  const useProjectsList = (filters = { page: 1, limit: 5, search: "" }) =>
     useQuery({
       queryKey: ["projects", filters],
       queryFn: () => inventoryApi.getAllProjects(filters),

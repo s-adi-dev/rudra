@@ -1,4 +1,5 @@
 import { Tooltip } from "@/components/custom ui/tooltip-provider";
+import { RowsPerPageSelect } from "@/components/custom ui/rows-per-page-select";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -30,6 +31,8 @@ interface ClientHeaderProps {
   handleSetStatus: (status: ClientStatus) => void;
   handleClearFilter: () => void;
   handlePageChange: (page: number) => void;
+  limit: number;
+  handleLimitChange: (limit: number) => void;
 }
 const STATUS_OPTIONS = ["lost", "cold", "warm", "hot", "booked"] as const;
 
@@ -43,6 +46,8 @@ export const ClientHeader = ({
   handleSetStatus,
   handleClearFilter,
   handlePageChange,
+  limit,
+  handleLimitChange,
 }: ClientHeaderProps) => {
   const navigate = useNavigate();
   const { combinedRole } = useAuth(true);
@@ -124,6 +129,7 @@ export const ClientHeader = ({
       {/* Pagination controls */}
       {data && (
         <div className="flex gap-2 items-center">
+          <RowsPerPageSelect value={limit} onChange={handleLimitChange} />
           <Button
             variant="outline"
             size="sm"

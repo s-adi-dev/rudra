@@ -101,6 +101,11 @@ const BookingLedgerList = () => {
     navigate(`/panel/booking/${PageNo}/ledger/${clientId}/${newPage}`);
   };
 
+  const handleLimitChange = (limit: number) => {
+    setFilters({ limit, page: 1 });
+    navigate(`/panel/booking/${PageNo}/ledger/${clientId}/1`);
+  };
+
   const handleClearFilter = () => {
     resetFilters();
     setIsFiltered(false);
@@ -404,6 +409,8 @@ const BookingLedgerList = () => {
         <BookingLedgerHeader
           data={data}
           handlePageChange={handlePageChange}
+          limit={filters.limit}
+          handleLimitChange={handleLimitChange}
           handleGenerateLetter={handleGenerateLetter}
           isFiltered={isFiltered}
           clearFilter={handleClearFilter}

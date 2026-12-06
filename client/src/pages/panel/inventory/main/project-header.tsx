@@ -1,4 +1,5 @@
 import { Tooltip } from "@/components/custom ui/tooltip-provider";
+import { RowsPerPageSelect } from "@/components/custom ui/rows-per-page-select";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { hasPermission } from "@/hooks/use-role";
@@ -14,6 +15,8 @@ interface ProjectHeaderProps {
   handleClearFilter: () => void;
   data?: GetProjectsResponse;
   handlePageChange: (pageno: number) => void;
+  limit: number;
+  handleLimitChange: (limit: number) => void;
 }
 
 export const ProjectHeader = ({
@@ -23,6 +26,8 @@ export const ProjectHeader = ({
   handleClearFilter,
   data,
   handlePageChange,
+  limit,
+  handleLimitChange,
 }: ProjectHeaderProps) => {
   const navigate = useNavigate();
   const { combinedRole } = useAuth(true);
@@ -75,29 +80,41 @@ export const ProjectHeader = ({
       </div>
 
       {/* Pagination controls */}
-      {data && data?.pagination.totalProjects > 0 && (
+      {data && (
         <div className="flex gap-2 items-center">
-          <Button
-            variant="outline"
-            size="sm"
-            disabled={data.pagination.currentPage <= 1}
-            onClick={() => handlePageChange(data.pagination.currentPage - 1)}
-          >
-            Previous
-          </Button>
+          <RowsPerPageSelect value={limit} onChange={handleLimitChange} />
+          {data.pagination.totalProjects > 0 && (
+            <>
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={data.pagination.currentPage <= 1}
+                onClick={() =>
+                  handlePageChange(data.pagination.currentPage - 1)
+                }
+              >
+                Previous
+              </Button>
 
-          <span className="px-2 text-sm whitespace-nowrap">
-            Page {data.pagination.currentPage} of {data.pagination.totalPages}
-          </span>
+              <span className="px-2 text-sm whitespace-nowrap">
+                Page {data.pagination.currentPage} of{" "}
+                {data.pagination.totalPages}
+              </span>
 
-          <Button
-            variant="outline"
-            size="sm"
-            disabled={data.pagination.currentPage >= data.pagination.totalPages}
-            onClick={() => handlePageChange(data.pagination.currentPage + 1)}
-          >
-            Next
-          </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={
+                  data.pagination.currentPage >= data.pagination.totalPages
+                }
+                onClick={() =>
+                  handlePageChange(data.pagination.currentPage + 1)
+                }
+              >
+                Next
+              </Button>
+            </>
+          )}
         </div>
       )}
     </div>

@@ -1,4 +1,5 @@
 import { Tooltip } from "@/components/custom ui/tooltip-provider";
+import { RowsPerPageSelect } from "@/components/custom ui/rows-per-page-select";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -27,6 +28,8 @@ interface BookingHeaderProps {
   status: string;
   handleSetStatus: (value: string) => void;
   handlePageChange: (pageno: number) => void;
+  limit: number;
+  handleLimitChange: (limit: number) => void;
 }
 
 const STATUS_OPTIONS = [
@@ -48,6 +51,8 @@ export const BookingHeader = ({
   handleSetStatus,
   status,
   handlePageChange,
+  limit,
+  handleLimitChange,
 }: BookingHeaderProps) => {
   const navigate = useNavigate();
   const { combinedRole } = useAuth(true);
@@ -129,6 +134,7 @@ export const BookingHeader = ({
       {/* Pagination controls */}
       {data && (
         <div className="flex gap-2 items-center">
+          <RowsPerPageSelect value={limit} onChange={handleLimitChange} />
           <Button
             variant="outline"
             size="sm"

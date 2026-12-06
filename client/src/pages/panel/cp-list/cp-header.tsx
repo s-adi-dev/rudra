@@ -1,4 +1,5 @@
 import { Tooltip } from "@/components/custom ui/tooltip-provider";
+import { RowsPerPageSelect } from "@/components/custom ui/rows-per-page-select";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -26,6 +27,8 @@ interface ClientPartnerHeaderProps {
   handleClearFilter: () => void;
   data?: GetClientPartnersResponse;
   handlePageChange: (pageno: number) => void;
+  limit: number;
+  handleLimitChange: (limit: number) => void;
 }
 
 export const ClientPartnerHeader = ({
@@ -37,6 +40,8 @@ export const ClientPartnerHeader = ({
   handleClearFilter,
   data,
   handlePageChange,
+  limit,
+  handleLimitChange,
 }: ClientPartnerHeaderProps) => {
   const { data: users } = useUsersSummary();
   const navigate = useNavigate();
@@ -120,6 +125,7 @@ export const ClientPartnerHeader = ({
         {/* Pagination controls */}
         {data && (
           <div className="flex gap-2 items-center">
+            <RowsPerPageSelect value={limit} onChange={handleLimitChange} />
             <Button
               variant="outline"
               size="sm"
