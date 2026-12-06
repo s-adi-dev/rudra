@@ -147,7 +147,7 @@ export const ClientTable = ({
                             .replace(",", "")
                         : "N/A"}
                     </TableCell>
-                    <TableCell className="whitespace-nowrap">
+                    <TableCell>
                       {client.firstName} {client.lastName}
                     </TableCell>
                     <TableCell>
@@ -157,7 +157,7 @@ export const ClientTable = ({
                       )}
                     </TableCell>
                     <TableCell>₹{simplifyNumber(client.budget)}</TableCell>
-                    <TableCell className="whitespace-nowrap">
+                    <TableCell>
                       {customReferenceOptions.includes(
                         client.visits[0].reference,
                       )
@@ -167,13 +167,13 @@ export const ClientTable = ({
                             refData?.references,
                           )}
                     </TableCell>
-                    <TableCell className="whitespace-nowrap">
+                    <TableCell>
                       {getManagerName(client.visits[0].source, managers)}
                     </TableCell>
-                    <TableCell className="whitespace-nowrap">
+                    <TableCell>
                       {getManagerName(client.visits[0].relation, managers)}
                     </TableCell>
-                    <TableCell className="whitespace-nowrap">
+                    <TableCell>
                       {getManagerName(client.visits[0].closing, managers)}
                     </TableCell>
                     <TableCell>

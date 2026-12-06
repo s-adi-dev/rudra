@@ -61,9 +61,7 @@ export function AuditLogTable({ logs }: AuditLogTableProps) {
                     year: "numeric",
                   })}
                 </TableCell>
-                <TableCell className="whitespace-nowrap">
-                  {log.description}
-                </TableCell>
+                <TableCell>{log.description}</TableCell>
                 <TableCell>
                   <Badge variant={getStatus(log.event.action)}>
                     {log.event.action.toUpperCase()}
