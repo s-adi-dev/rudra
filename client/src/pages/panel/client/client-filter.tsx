@@ -4,6 +4,7 @@ import { FormFieldWrapper } from "@/components/custom ui/form-field-wrapper";
 import { Tooltip } from "@/components/custom ui/tooltip-provider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   Drawer,
   DrawerContent,
@@ -80,6 +81,8 @@ export const ClientFilter = ({
   const [isOpen, setIsOpen] = useState(false);
   const [activeFilters, setActiveFilters] = useState({ ...initialFilters });
   const [appliedFilterCount, setAppliedFilterCount] = useState(0);
+  const [minBudget, setMinBudget] = useState(0);
+  const [maxBudget, setMaxBudget] = useState(0);
 
   // Options
   // Define reference options
@@ -128,6 +131,8 @@ export const ClientFilter = ({
     if (filters.status) currentFilters.status = filters.status;
 
     setActiveFilters(currentFilters);
+    setMinBudget(currentFilters.minBudget);
+    setMaxBudget(currentFilters.maxBudget);
     countAppliedFilters(currentFilters);
   }, [filters]);
 
@@ -136,8 +141,9 @@ export const ClientFilter = ({
   const countAppliedFilters = (filterObj: typeof initialFilters) => {
     const count = Object.entries(filterObj).reduce((total, [key, value]) => {
       // Skip empty values and handle budget filters as a single filter
-      if (key === "maxBudget" && !filterObj.minBudget) return total;
-      if (key === "minBudget" && filterObj.maxBudget) return total + 1;
+      if (key === "maxBudget") return total;
+      if (key === "minBudget")
+        return filterObj.minBudget || filterObj.maxBudget ? total + 1 : total;
       return value ? total + 1 : total;
     }, 0);
 
@@ -161,7 +167,12 @@ export const ClientFilter = ({
     // Process each filter
     Object.keys(initialFilters).forEach((key) => {
       const filterKey = key as FilterKey;
-      const value = activeFilters[filterKey];
+      const value =
+        filterKey === "minBudget"
+          ? minBudget
+          : filterKey === "maxBudget"
+            ? maxBudget
+            : activeFilters[filterKey];
 
       if (value) {
         if (filterKey == "minBudget" || filterKey == "maxBudget")
@@ -191,6 +202,8 @@ export const ClientFilter = ({
 
   const resetClientFilters = () => {
     setActiveFilters({ ...initialFilters });
+    setMinBudget(0);
+    setMaxBudget(0);
     setAppliedFilterCount(0);
     resetFilters();
     if (clearFilter) clearFilter();
@@ -239,16 +252,40 @@ export const ClientFilter = ({
         />
       </FormFieldWrapper>
 
-      {/* <FormFieldWrapper LabelText="Select Budget Range">
-        <BudgetRangeSelector
-          onValueChange={({ minInRupees, maxInRupees }) => {
-            updateFilter("minBudget", minInRupees);
-            updateFilter("maxBudget", maxInRupees);
-          }}
-          // initialMin={activeFilters.minBudget || 0}
-          // initialMax={activeFilters.maxBudget || 0}
-        />
-      </FormFieldWrapper> */}
+      <FormFieldWrapper LabelText="Budget Range">
+        <div className="flex flex-col sm:flex-row gap-3">
+          <Input
+            type="number"
+            min={0}
+            value={minBudget || ""}
+            onChange={(event) => {
+              const value = event.target.value ? Number(event.target.value) : 0;
+              setMinBudget(value);
+              countAppliedFilters({
+                ...activeFilters,
+                minBudget: value,
+                maxBudget,
+              });
+            }}
+            placeholder="Minimum budget"
+          />
+          <Input
+            type="number"
+            min={0}
+            value={maxBudget || ""}
+            onChange={(event) => {
+              const value = event.target.value ? Number(event.target.value) : 0;
+              setMaxBudget(value);
+              countAppliedFilters({
+                ...activeFilters,
+                minBudget,
+                maxBudget: value,
+              });
+            }}
+            placeholder="Maximum budget"
+          />
+        </div>
+      </FormFieldWrapper>
 
       <FormFieldWrapper LabelText="Reference">
         <Combobox
